@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="UwitKu — Catatan Keuangan Pribadi Local-First">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="UwitKu">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png?v=2"/>
+
+  <title>UwitKu</title>
+  <link rel="manifest" href="manifest.json">
+  <script>
+    try {
+      var raw = localStorage.getItem('flutter.uwitku-theme') || localStorage.getItem('uwitku-theme');
+      if (raw) {
+        var saved = raw.replace(/^"|"$/g, '');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #FFF9FB;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    html[data-theme="dark"], html[data-theme="dark"] body {
+      background: #1D161B;
+    }
+    html[data-theme="light"], html[data-theme="light"] body {
+      background: #FFF9FB;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]), html:not([data-theme="light"]) body { background: #1D161B; }
+    }
+    #uwitku-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #FFF9FB;
+      color: #261B20;
+      transition: opacity 260ms ease-out;
+    }
+    html[data-theme="dark"] #uwitku-splash {
+      background: #1D161B;
+      color: #FBF2F5;
+    }
+    html[data-theme="light"] #uwitku-splash {
+      background: #FFF9FB;
+      color: #261B20;
+    }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) #uwitku-splash {
+        background: #1D161B;
+        color: #FBF2F5;
+      }
+    }
+    #uwitku-splash.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #uwitku-splash img {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(244, 155, 178, 0.28);
+    }
+    #uwitku-splash .title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    #uwitku-splash .sub {
+      font-size: 12px;
+      opacity: 0.68;
+      margin-top: -6px;
+    }
+  </style>
+</head>
+<body>
+  <div id="uwitku-splash" aria-label="Memuat UwitKu">
+    <img src="favicon.png?v=2" alt="Logo UwitKu" />
+    <div class="title">UwitKu</div>
+    <div class="sub">Catatan Keuangan</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('uwitku-splash');
+      if (!el) return;
+      el.classList.add('is-hidden');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
